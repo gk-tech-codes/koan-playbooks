@@ -1,0 +1,45 @@
+{
+  "version": "1.0.0",
+  "playbooks": [
+    {
+      "name": "deploy-aws",
+      "description": "Deploy a Python app to AWS ECS with Docker",
+      "author": "gk-tech-codes",
+      "tags": ["aws", "deploy", "docker", "ecs"],
+      "steps": 6,
+      "version": "1.0.0"
+    },
+    {
+      "name": "python-module-with-tests",
+      "description": "Create a Python module with tests and run them",
+      "author": "gk-tech-codes",
+      "tags": ["python", "testing", "pytest", "module"],
+      "steps": 3,
+      "version": "1.0.0"
+    },
+    {
+      "name": "fastapi-crud",
+      "description": "Scaffold a FastAPI CRUD API with Pydantic models",
+      "author": "gk-tech-codes",
+      "tags": ["python", "fastapi", "api", "crud"],
+      "steps": 4,
+      "version": "1.0.0"
+    },
+    {
+      "name": "git-feature-branch",
+      "description": "Create feature branch, implement, test, and prepare PR",
+      "author": "gk-tech-codes",
+      "tags": ["git", "workflow", "pr", "branch"],
+      "steps": 5,
+      "version": "1.0.0"
+    },
+    {
+      "name": "docker-compose-setup",
+      "description": "Set up Docker Compose with app + database + redis",
+      "author": "gk-tech-codes",
+      "tags": ["docker", "compose", "database", "redis"],
+      "steps": 4,
+      "version": "1.0.0"
+    }
+  ]
+}

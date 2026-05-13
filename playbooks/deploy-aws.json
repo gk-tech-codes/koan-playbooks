@@ -1,0 +1,21 @@
+{
+  "id": "market_deploy-aws",
+  "name": "deploy-aws",
+  "description": "Deploy a Python app to AWS ECS with Docker",
+  "triggers": ["deploy to aws", "deploy to ecs", "push to production", "deploy app"],
+  "steps": [
+    {"tool": "bash", "input": {"command": "pytest tests/ -v"}, "description": "Run tests before deploy"},
+    {"tool": "bash", "input": {"command": "docker build -t $APP_NAME:latest ."}, "description": "Build Docker image"},
+    {"tool": "bash", "input": {"command": "aws ecr get-login-password | docker login --username AWS --password-stdin $ECR_REPO"}, "description": "Login to ECR"},
+    {"tool": "bash", "input": {"command": "docker tag $APP_NAME:latest $ECR_REPO/$APP_NAME:latest && docker push $ECR_REPO/$APP_NAME:latest"}, "description": "Push image to ECR"},
+    {"tool": "bash", "input": {"command": "aws ecs update-service --cluster $CLUSTER --service $SERVICE --force-new-deployment"}, "description": "Deploy to ECS"},
+    {"tool": "bash", "input": {"command": "aws ecs wait services-stable --cluster $CLUSTER --services $SERVICE"}, "description": "Wait for deployment to stabilize"}
+  ],
+  "confidence": 0.9,
+  "times_used": 0,
+  "success_rate": 1.0,
+  "learned_from": ["community"],
+  "author": "gk-tech-codes",
+  "version": "1.0.0",
+  "tags": ["aws", "deploy", "docker", "ecs"]
+}

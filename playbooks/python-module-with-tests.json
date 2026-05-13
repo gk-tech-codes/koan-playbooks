@@ -1,0 +1,18 @@
+{
+  "id": "market_python-module-with-tests",
+  "name": "python-module-with-tests",
+  "description": "Create a Python module with tests and run them",
+  "triggers": ["create module with tests", "new module with testing", "build module and test it"],
+  "steps": [
+    {"tool": "write_file", "input": {"path": "$MODULE_PATH", "content": "$MODULE_CODE"}, "description": "Create the module file"},
+    {"tool": "write_file", "input": {"path": "$TEST_PATH", "content": "$TEST_CODE"}, "description": "Create the test file"},
+    {"tool": "bash", "input": {"command": "python -m pytest $TEST_PATH -v"}, "description": "Run tests"}
+  ],
+  "confidence": 0.95,
+  "times_used": 0,
+  "success_rate": 1.0,
+  "learned_from": ["community"],
+  "author": "gk-tech-codes",
+  "version": "1.0.0",
+  "tags": ["python", "testing", "pytest", "module"]
+}
