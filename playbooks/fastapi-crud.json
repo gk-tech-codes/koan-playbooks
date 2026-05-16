@@ -1,0 +1,19 @@
+{
+  "id": "market_fastapi-crud",
+  "name": "fastapi-crud",
+  "description": "Scaffold a FastAPI CRUD API with Pydantic models",
+  "triggers": ["create api", "fastapi crud", "scaffold api", "rest api"],
+  "steps": [
+    {"tool": "write_file", "input": {"path": "models.py"}, "description": "Create Pydantic models"},
+    {"tool": "write_file", "input": {"path": "database.py"}, "description": "Set up database connection"},
+    {"tool": "write_file", "input": {"path": "routes.py"}, "description": "Create CRUD route handlers"},
+    {"tool": "write_file", "input": {"path": "main.py"}, "description": "Wire up FastAPI app with routes"}
+  ],
+  "confidence": 0.9,
+  "times_used": 0,
+  "success_rate": 1.0,
+  "learned_from": ["community"],
+  "author": "gk-tech-codes",
+  "version": "1.0.0",
+  "tags": ["python", "fastapi", "api", "crud"]
+}

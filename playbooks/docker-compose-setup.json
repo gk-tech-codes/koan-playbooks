@@ -1,0 +1,19 @@
+{
+  "id": "market_docker-compose-setup",
+  "name": "docker-compose-setup",
+  "description": "Set up Docker Compose with app + database + redis",
+  "triggers": ["docker compose", "set up docker", "containerize", "docker setup"],
+  "steps": [
+    {"tool": "write_file", "input": {"path": "Dockerfile"}, "description": "Create Dockerfile for the app"},
+    {"tool": "write_file", "input": {"path": "docker-compose.yml"}, "description": "Create compose file with app, db, redis"},
+    {"tool": "write_file", "input": {"path": ".env.example"}, "description": "Create environment template"},
+    {"tool": "bash", "input": {"command": "docker compose config"}, "description": "Validate compose configuration"}
+  ],
+  "confidence": 0.9,
+  "times_used": 0,
+  "success_rate": 1.0,
+  "learned_from": ["community"],
+  "author": "gk-tech-codes",
+  "version": "1.0.0",
+  "tags": ["docker", "compose", "database", "redis"]
+}

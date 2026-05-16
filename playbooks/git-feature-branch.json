@@ -1,0 +1,20 @@
+{
+  "id": "market_git-feature-branch",
+  "name": "git-feature-branch",
+  "description": "Create feature branch, implement, test, and prepare PR",
+  "triggers": ["new feature", "feature branch", "start feature", "create branch"],
+  "steps": [
+    {"tool": "bash", "input": {"command": "git checkout -b feature/$FEATURE_NAME"}, "description": "Create feature branch"},
+    {"tool": "write_file", "input": {"path": "$FILE_PATH"}, "description": "Implement the feature"},
+    {"tool": "bash", "input": {"command": "pytest tests/ -v"}, "description": "Run tests"},
+    {"tool": "bash", "input": {"command": "git add -A && git commit -m \"feat: $FEATURE_NAME\""}, "description": "Commit changes"},
+    {"tool": "bash", "input": {"command": "git push -u origin feature/$FEATURE_NAME"}, "description": "Push and prepare for PR"}
+  ],
+  "confidence": 0.85,
+  "times_used": 0,
+  "success_rate": 1.0,
+  "learned_from": ["community"],
+  "author": "gk-tech-codes",
+  "version": "1.0.0",
+  "tags": ["git", "workflow", "pr", "branch"]
+}
